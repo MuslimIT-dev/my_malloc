@@ -5,6 +5,25 @@
 #include <stdio.h>
 #include <sys/mman.h>
 
+// struct of title which stands before blocks of memory
+typedef struct s_block {
+    size_t size; // user data size
+    int is_free; // Flag: 1 if block is free, 0 if block is not free
+    struct s_block* next; // Next block
+    struct s_block* prev; // Previous block
+} t_block;
+
+// red & black tree struct
+typedef enum { RED, BLACK } e_color;
+
+typedef struct s_rb_node {
+    e_color color;
+    size_t key_size; // Block size - key for tree
+    struct s_rb_node* parent;
+    struct s_rb_node* left;
+    struct s_rb_node* right;
+} t_rb_node;
+
 // main functions
 void* my_malloc(size_t size);
 void* calloc(size_t num, size_t size);
