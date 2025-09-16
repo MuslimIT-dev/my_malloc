@@ -7,6 +7,11 @@
 #include <string.h>
 #include <pthread.h>
 
+#define PAGE_SIZE getpagesize()
+#define MIN_BLOCK_SIZE (sizeof(t_rb_node))
+#define ALIGNMENT 8
+#define ALIGN(size) (((size) + (ALIGNMENT - 1)) & ~(ALIGNMENT - 1))
+
 // struct of title which stands before blocks of memory
 typedef struct s_block {
     size_t size; // user data size
