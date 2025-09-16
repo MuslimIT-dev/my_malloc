@@ -4,6 +4,8 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <sys/mman.h>
+#include <string.h>
+#include <pthread.h>
 
 // struct of title which stands before blocks of memory
 typedef struct s_block {
@@ -23,6 +25,11 @@ typedef struct s_rb_node {
     struct s_rb_node* left;
     struct s_rb_node* right;
 } t_rb_node;
+
+// Global "data base"
+static t_rb_node* g_free_blocks_root = NULL;
+static t_block* g_heap_start = NULL;
+static pthread_mutex_t g_malloc_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 // main functions
 void* my_malloc(size_t size);
