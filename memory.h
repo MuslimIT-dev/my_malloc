@@ -37,7 +37,7 @@ extern t_block* g_heap_start;
 extern pthread_mutex_t g_malloc_mutex;
 
 // main functions
-void* my_malloc(int size);
+void* my_malloc(size_t size);
 void* calloc(size_t num, size_t size);
 void* realloc(void* ptr, size_t new_size);
 void my_free(void *ptr);
