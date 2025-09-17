@@ -54,9 +54,8 @@ static void split_block(t_block* block, size_t new_size) {
 }
 
 void* my_malloc(size_t size){
-    if (size == 0) {
-        return NULL;
-    }
+    if (size == 0) size = 1;
+    size = ALIGN(size);
 
     pthread_mutex_lock(&g_malloc_mutex);
 
