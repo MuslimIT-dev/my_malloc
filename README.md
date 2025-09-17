@@ -2,18 +2,23 @@
 ***
 
 ## Task
-TODO - What is the problem? And where is the challenge?
+Implement a custom memory allocator for dynamic memory management.
 
 ## Description
-TODO - How have you solved the problem?
+Memory is managed using red-black trees for efficient allocation.
 
 ## Installation
-TODO - How to install your project? npm install? make? make re?
+Include the header and source files directly into your project.
 
 ## Usage
-TODO - How does it work?
+Call my_malloc, my_free, my_calloc, or my_realloc in code. Example
 ```
-./my_project argument1 argument2
+#include "memory.h"
+
+char* buffer = (char*)my_malloc(128);
+strcpy(buffer, "Hello, My Malloc!");
+my_free(buffer);
+
 ```
 
 ### The Core Team
