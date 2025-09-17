@@ -6,10 +6,10 @@ t_block* g_heap_start = NULL;
 pthread_mutex_t g_malloc_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 // New memory request
-static t_block* request_space(int size) {
-    int total_size = ALIGN(size + sizeof(t_block));
-    if (total_size < 4 * PAGE_SIZE) {
-        total_size = 4 * PAGE_SIZE;
+static t_block* request_space(size_t size) {
+    size_t total_size = ALIGN(size + sizeof(t_block));
+    if (total_size < (size_t)(4 * PAGE_SIZE)) {
+        total_size = (size_t)(4 * PAGE_SIZE);
     }
 
     t_block* block = mmap(NULL, total_size, PROT_READ | PROT_WRITE,
@@ -53,7 +53,7 @@ static void split_block(t_block* block, size_t new_size) {
     rb_insert(&g_free_blocks_root, node);
 }
 
-void* my_malloc(int size){
+void* my_malloc(size_t size){
     if (size == 0) {
         return NULL;
     }
